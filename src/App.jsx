@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, useNavigate } from 'react-router-dom';
 import { useAuthStore } from './store/authStore';
 import Layout from './components/layout/Layout';
@@ -7,11 +7,12 @@ import MatchCutTool from './pages/MatchCutTool';
 import Projects from './pages/Projects';
 import Account from './pages/Account';
 import Tools from './pages/Tools';
-import VideoEffectTool from './pages/VideoEffectTool';
 import LegalPage from './pages/LegalPage';
 import NotFound from './pages/NotFound';
 import Pricing from './pages/Pricing';
 import NoConnection from './components/layout/NoConnection';
+
+const VideoEffectTool = lazy(() => import('./pages/VideoEffectTool'));
 
 function App() {
   const user = useAuthStore(state => state.user);
@@ -34,7 +35,14 @@ function App() {
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="tools" element={<Tools />} />
-          <Route path="effects/:type" element={<VideoEffectTool />} />
+          <Route
+            path="effects/:type"
+            element={
+              <Suspense fallback={<div className="p-8 text-center text-sm text-gray-400">Loading effect...</div>}>
+                <VideoEffectTool />
+              </Suspense>
+            }
+          />
           <Route path="match-cut" element={<MatchCutTool />} />
           <Route path="projects" element={<Projects />} />
           <Route path="account" element={<Account />} />
