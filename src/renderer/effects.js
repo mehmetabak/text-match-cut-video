@@ -307,6 +307,26 @@ function getTypewriterFontScale(sizeOption) {
     return 1.0; // medium
 }
 
+const TYPEWRITER_BACKGROUND_COLORS = {
+    midnight: null,
+    ocean: ['#061827', '#0B3A58', '#101820'],
+    violet: ['#160D2B', '#3B1C5A', '#12101F'],
+    ember: ['#24100C', '#5A2415', '#171116'],
+    forest: ['#071B16', '#124233', '#101918']
+};
+
+export function drawTypewriterBackground(ctx, width, height, style = 'midnight') {
+    const colors = TYPEWRITER_BACKGROUND_COLORS[style] || TYPEWRITER_BACKGROUND_COLORS.midnight;
+    if (!colors) {
+        ctx.fillStyle = '#0F1015';
+    } else {
+        const gradient = ctx.createLinearGradient(0, 0, width, height);
+        colors.forEach((color, index) => gradient.addColorStop(index / (colors.length - 1), color));
+        ctx.fillStyle = gradient;
+    }
+    ctx.fillRect(0, 0, width, height);
+}
+
 // 4. KINETIC TYPEWRITER FRAME RENDERER
 export function drawTypewriterFrame(ctx, width, height, progress = 0, options = {}) {
     const text = options.text || "Every story begins with a single word.\nAnimationMaker creates the magic.";
@@ -315,6 +335,7 @@ export function drawTypewriterFrame(ctx, width, height, progress = 0, options = 
     const cursorStyle = options.cursorStyle || 'block'; // 'block' | 'line' | 'underscore'
     const typewriterMode = options.typewriterMode || 'classic'; // 'classic' | 'terminal' | 'code' | 'vintage'
     const paperSize = options.paperSize || 'normal'; // 'normal' | 'large'
+    const backgroundStyle = options.backgroundStyle || 'midnight';
     const fontSizeScale = getTypewriterFontScale(options.typewriterFontSize || options.fontSize);
     const codeFileName = (options.codeFileName || 'main.js').trim() || 'main.js';
     const isDark = options.darkTheme !== false;
@@ -873,8 +894,12 @@ export function drawTypewriterFrame(ctx, width, height, progress = 0, options = 
         // ========================================================
         // 4. CLASSIC MINIMAL FULL-FRAME (DEFAULT DAKTILO)
         // ========================================================
-        ctx.fillStyle = isDark ? '#0F1015' : '#F5F5F0';
-        ctx.fillRect(0, 0, width, height);
+        if (isDark) {
+            drawTypewriterBackground(ctx, width, height, backgroundStyle);
+        } else {
+            ctx.fillStyle = '#F5F5F0';
+            ctx.fillRect(0, 0, width, height);
+        }
 
         // Subtle background grid
         ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.04)';

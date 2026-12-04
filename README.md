@@ -23,6 +23,10 @@ The initial tool in this project allows you to effortlessly create a cinematic *
   - **Video Format:** Create videos in **Horizontal (16:9)** or **Vertical (9:16)** formats—perfect for social media!
 - **Live Preview:** Get a real-time preview of your video before generating it.
 - **One-Click Download:** Instantly download your created video in MP4 format.
+- **Effect Catalog:** The app already includes Ken Burns, VHS, Glitch, Typewriter, Scanline, ASCII, Echo, and additional effect tools.
+- **User Accounts & Projects:** Google sign-in and cloud-synced project drafts are available.
+- **Ready-Made Templates:** Load effect-specific starter settings for Ken Burns, VHS, Glitch, and Typewriter projects.
+- **Typewriter Backgrounds:** Choose from Midnight, Ocean, Violet, Ember, and Forest backgrounds for the classic typewriter effect.
 
 ## 🛠️ Usage
 
@@ -42,15 +46,11 @@ And that's it!
 
 This project is under continuous development. Here are some of the features on our roadmap:
 
-- **New Background Types:** New backgrounds for editing your videos.
-- **More Video Effects:**
-  - Ken Burns effect
-  - Glitch effect
-  - Advanced text animations
-- **User Accounts:** User profiles to save and edit your projects later.
-- **Ready-Made Templates:** Pre-configured video templates for different use cases.
+- [x] **New Background Types:** Add selectable backgrounds to the classic typewriter video effect.
 - **API Support:** An API for developers to use AnimationMaker from their own applications.
-- **Performance Improvements:** Faster video rendering times.
+- **Further Performance Improvements:** Continue reducing render time and memory use.
+
+The effect catalog and account-backed project drafts are already available; the items above are the remaining roadmap work.
 
 ## 🤝 Contributing
 
