@@ -43,6 +43,7 @@ import {
   drawVignette
 } from '../renderer/effects';
 import { isMobileDevice, requestScreenWakeLock, getOptimizedCanvasContext } from '../lib/canvasUtils';
+import { getEffectTemplate, getEffectTemplates } from '../utils/effectTemplates';
 
 function formatDuration(seconds) {
   const mins = Math.floor(seconds / 60);
@@ -64,6 +65,7 @@ export default function VideoEffectTool() {
   const [projectId, setProjectId] = useState(null);
   const [saveStatus, setSaveStatus] = useState('');
   const [projectName, setProjectName] = useState('');
+  const [selectedTemplateId, setSelectedTemplateId] = useState('');
   const [isEditingName, setIsEditingName] = useState(false);
   const titleInputRef = useRef(null);
 
@@ -419,6 +421,7 @@ export default function VideoEffectTool() {
   };
 
   const toolInfo = toolMetaMap[type] || { title1: type, title2: 'Tool', desc: 'AnimationMaker Pro Video Effect' };
+  const effectTemplates = getEffectTemplates(type);
 
   // Helper to build settings object
   const getCurrentSettings = () => ({
@@ -1836,6 +1839,30 @@ export default function VideoEffectTool() {
                 <Plus size={14} className="text-[#F5B301]" />
                 <span>{t('newProject', lang)}</span>
               </button>
+            )}
+            {effectTemplates.length > 0 && (
+              <select
+                aria-label={lang === 'tr' ? 'Hazır şablon seç' : 'Choose a ready-made template'}
+                value={selectedTemplateId}
+                onChange={(event) => {
+                  const template = getEffectTemplate(type, event.target.value);
+                  setSelectedTemplateId('');
+                  if (template) {
+                    applyDraftSettings(template.settings, null);
+                    useToastStore.getState().showToast(
+                      `${template.name} ${lang === 'tr' ? 'şablonu uygulandı.' : 'template applied.'}`,
+                      'success',
+                      2500
+                    );
+                  }
+                }}
+                className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs text-zinc-200"
+              >
+                <option value="">{lang === 'tr' ? 'Şablon seç' : 'Choose template'}</option>
+                {effectTemplates.map((template) => (
+                  <option key={template.id} value={template.id}>{template.name}</option>
+                ))}
+              </select>
             )}
             {saveStatus && (
               <motion.div
