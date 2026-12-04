@@ -111,6 +111,7 @@ export default function VideoEffectTool() {
   const [cursorStyle, setCursorStyle] = useState('block'); // 'block' | 'line' | 'underscore'
   const [typewriterMode, setTypewriterMode] = useState('classic'); // 'classic' | 'terminal' | 'code' | 'vintage'
   const [paperSize, setPaperSize] = useState('normal'); // 'normal' | 'large'
+  const [typewriterBackground, setTypewriterBackground] = useState('midnight');
   const [typewriterFontSize, setTypewriterFontSize] = useState('medium'); // 'small' | 'medium' | 'large' | 'xlarge'
   const [codeFileName, setCodeFileName] = useState('main.js');
   const [fontColor, setFontColor] = useState('#FFFFFF');
@@ -446,6 +447,7 @@ export default function VideoEffectTool() {
     cursorStyle,
     typewriterMode,
     paperSize,
+    typewriterBackground,
     typewriterFontSize,
     codeFileName,
     fontColor,
@@ -562,6 +564,7 @@ export default function VideoEffectTool() {
     setCursorStyle('block');
     setTypewriterMode('classic');
     setPaperSize('normal');
+    setTypewriterBackground('midnight');
     setTypewriterFontSize('medium');
     setCodeFileName('main.js');
     setFontColor('#FFFFFF');
@@ -711,6 +714,7 @@ export default function VideoEffectTool() {
     if (s.cursorStyle) setCursorStyle(s.cursorStyle);
     if (s.typewriterMode) setTypewriterMode(s.typewriterMode);
     if (s.paperSize) setPaperSize(s.paperSize);
+    if (s.typewriterBackground) setTypewriterBackground(s.typewriterBackground);
     if (s.typewriterFontSize) setTypewriterFontSize(s.typewriterFontSize);
     if (s.codeFileName) setCodeFileName(s.codeFileName);
     if (s.fontColor) setFontColor(s.fontColor);
@@ -913,7 +917,7 @@ export default function VideoEffectTool() {
           const defaultEn = "Every story begins with a single word.\nAnimationMaker creates the magic.";
           const currentTextTrimmed = typewriterText?.trim();
           const isTextDefault = currentTextTrimmed === defaultTr.trim() || currentTextTrimmed === defaultEn.trim() || currentTextTrimmed === t('typewriterDefaultText', lang)?.trim();
-          isDefault = isTextDefault && typingSpeed === 18 && cursorStyle === 'block' && typewriterMode === 'classic' && (!paperSize || paperSize === 'normal') && (!typewriterFontSize || typewriterFontSize === 'medium') && (!codeFileName || codeFileName === 'main.js') && fontColor === '#FFFFFF';
+          isDefault = isTextDefault && typingSpeed === 18 && cursorStyle === 'block' && typewriterMode === 'classic' && (!paperSize || paperSize === 'normal') && typewriterBackground === 'midnight' && (!typewriterFontSize || typewriterFontSize === 'medium') && (!codeFileName || codeFileName === 'main.js') && fontColor === '#FFFFFF';
         } else if (type === 'ken-burns') {
           isDefault = zoomRate === 0.04 && zoomDirection === 'in' && panStyle === 'center';
         } else if (type === 'vhs-tape') {
@@ -989,7 +993,7 @@ export default function VideoEffectTool() {
     user, projectName, formatPreset, hdOutput, fastRender, duration, audioFxEnabled,
     zoomRate, zoomDirection, panStyle, aberrationStrength, trackingNoise,
     scanlineFlicker, vhsTimestamp, glitchIntensity, rgbShift, sliceRate,
-    typewriterText, typingSpeed, cursorStyle, typewriterMode, paperSize, typewriterFontSize, codeFileName, fontColor, scanlineDensity,
+    typewriterText, typingSpeed, cursorStyle, typewriterMode, paperSize, typewriterBackground, typewriterFontSize, codeFileName, fontColor, scanlineDensity,
     phosphorGlow, asciiTheme, asciiResolution, echoCount, echoDecay,
     searchQuery, searchUrl, searchHeadline, searchSnippet, searchTheme,
     spotlightSource, spotlightDate, spotlightHeadline, spotlightSnippet, spotlightHighlight, spotlightColor, spotlightTheme, spotlightPaperFormat, spotlightFontSize,
@@ -1117,6 +1121,7 @@ export default function VideoEffectTool() {
             cursorStyle,
             typewriterMode,
             paperSize,
+            backgroundStyle: typewriterBackground,
             typewriterFontSize,
             codeFileName,
             darkTheme: true
@@ -1282,7 +1287,7 @@ export default function VideoEffectTool() {
     };
   }, [
     type, duration, typewriterText, fontColor, cursorStyle, typewriterMode, audioFxEnabled,
-    paperSize, typewriterFontSize, codeFileName,
+    paperSize, typewriterBackground, typewriterFontSize, codeFileName,
     zoomRate, zoomDirection, panStyle,
     aberrationStrength, trackingNoise, scanlineFlicker, vhsTimestamp,
     glitchIntensity, rgbShift, sliceRate,
@@ -1385,6 +1390,7 @@ export default function VideoEffectTool() {
             cursorStyle,
             typewriterMode,
             paperSize,
+            backgroundStyle: typewriterBackground,
             typewriterFontSize,
             codeFileName,
             darkTheme: true
@@ -2134,6 +2140,21 @@ export default function VideoEffectTool() {
                         value={paperSize}
                         onChange={setPaperSize}
                       />
+
+                      {typewriterMode === 'classic' && (
+                        <SegmentedControl
+                          label={t('typewriterBackgroundLabel', lang)}
+                          options={[
+                            { value: 'midnight', label: t('typewriterBackgroundMidnight', lang) },
+                            { value: 'ocean', label: t('typewriterBackgroundOcean', lang) },
+                            { value: 'violet', label: t('typewriterBackgroundViolet', lang) },
+                            { value: 'ember', label: t('typewriterBackgroundEmber', lang) },
+                            { value: 'forest', label: t('typewriterBackgroundForest', lang) }
+                          ]}
+                          value={typewriterBackground}
+                          onChange={setTypewriterBackground}
+                        />
+                      )}
 
                       {/* Font Size Scaling */}
                       <SegmentedControl

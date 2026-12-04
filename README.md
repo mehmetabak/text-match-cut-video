@@ -26,6 +26,7 @@ The initial tool in this project allows you to effortlessly create a cinematic *
 - **Effect Catalog:** The app already includes Ken Burns, VHS, Glitch, Typewriter, Scanline, ASCII, Echo, and additional effect tools.
 - **User Accounts & Projects:** Google sign-in and cloud-synced project drafts are available.
 - **Ready-Made Templates:** Load effect-specific starter settings for Ken Burns, VHS, Glitch, and Typewriter projects.
+- **Typewriter Backgrounds:** Choose from Midnight, Ocean, Violet, Ember, and Forest backgrounds for the classic typewriter effect.
 
 ## 🛠️ Usage
 
@@ -45,7 +46,7 @@ And that's it!
 
 This project is under continuous development. Here are some of the features on our roadmap:
 
-- **New Background Types:** New backgrounds for editing your videos.
+- [x] **New Background Types:** Add selectable backgrounds to the classic typewriter video effect.
 - **API Support:** An API for developers to use AnimationMaker from their own applications.
 - **Further Performance Improvements:** Continue reducing render time and memory use.
 
